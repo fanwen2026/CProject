@@ -1,0 +1,51 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "configure: debug",
+      "type": "shell",
+      "command": "cmake --preset debug",
+      "problemMatcher": []
+    },
+    {
+      "label": "build: debug",
+      "type": "shell",
+      "command": "cmake --preset debug && cmake --build --preset debug",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "build: asan",
+      "type": "shell",
+      "command": "cmake --preset asan && cmake --build --preset asan",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "build: release",
+      "type": "shell",
+      "command": "cmake --preset release && cmake --build --preset release",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "test: debug",
+      "type": "shell",
+      "command": "ctest --preset debug --output-on-failure",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "dependsOn": "build: debug",
+      "problemMatcher": []
+    },
+    {
+      "label": "check: artifact is Linux ELF",
+      "type": "shell",
+      "command": "./scripts/check-elf.sh build/debug/bin/app",
+      "dependsOn": "build: debug",
+      "problemMatcher": []
+    }
+  ]
+}

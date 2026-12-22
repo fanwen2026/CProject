@@ -53,3 +53,17 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# ===== CMake 工程补充规则 =====
+# build/ 必须忽略：每个 preset 一个构建目录，里面有上百 MB 中间产物
+build/
+.cache/
+compile_commands.json
+CMakeUserPresets.json
+
+# Editor / OS noise
+.vs/
+.idea/
+*.swp
+*~
+.DS_Store
