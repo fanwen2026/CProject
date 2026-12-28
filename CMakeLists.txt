@@ -56,6 +56,7 @@ endif()
 # Business logic lives here so it can be unit tested without a main().
 add_library(core STATIC
   src/greet.c
+  src/linked_list.c
 )
 target_include_directories(core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(core PRIVATE project_warnings)

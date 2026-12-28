@@ -23,7 +23,9 @@ Linux 原生 C 工程模板（CMake + Ninja + gcc + gdb + CTest），在 WSL2 �
 ├── .clang-format           # 4 空格缩进 / 100 列
 ├── cmake/CheckElf.cmake    # 产物必须是 Linux ELF
 ├── include/greet.h         # 公共头文件
+├── include/linked_list.h   # 单链表类型和反转接口
 ├── src/greet.c             # 业务逻辑（编译进 core 库）
+├── src/linked_list.c       # 单链表操作
 ├── src/main.c              # 程序入口
 ├── tests/                  # CTest 单元测试
 ├── scripts/check-elf.sh    # 手动校验产物格式
